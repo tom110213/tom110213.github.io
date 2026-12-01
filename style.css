@@ -232,26 +232,24 @@ h2 { font-size: clamp(44px, 7vw, 110px); line-height: .9; letter-spacing: -.035e
 .case--horizon { --paper: #0a0a0a; --ink: #f2f1ee; --muted: #8d8b86; --line: #f2f1ee24; --accent: #f2f1ee; }
 
 .case-hero { padding: 72px var(--pad) clamp(40px, 6vw, 80px); }
-/* Titre = reprise du logo Horizon (League Spartan + soleils rayés) */
+/* Titre = reprise du logo Horizon, proportions mesurées sur le logo d'origine
+   (hauteur de capitale League Spartan = .66em) */
 .hz { --hz: min(18.5vw, 40svh); width: fit-content; margin: clamp(40px, 8vh, 100px) auto 0; font-family: "League Spartan", "Futura", sans-serif; font-weight: 700; }
 .hz__tag {
-  display: flex; justify-content: space-between; padding: 0 19.8% 0 19.4%;
-  font-size: calc(var(--hz) * .14); line-height: 1; margin-bottom: .3em; letter-spacing: .02em;
+  display: flex; justify-content: space-between; padding: 0 19.5%;
+  font-size: calc(var(--hz) * .17); line-height: 1; margin-bottom: .5em; letter-spacing: .02em;
 }
-.hz__tag i { display: inline-block; width: .74em; height: .74em; border-radius: 50%; background: currentColor; vertical-align: -.02em; }
+.hz__tag i { display: inline-block; width: .66em; height: .66em; border-radius: 50%; background: currentColor; }
 .hz__word { display: flex; gap: .045em; align-items: baseline; font-size: var(--hz); line-height: .8; }
-/* rayures : haut plein, puis fines lignes de la couleur du fond */
-.hz__dome, .hz__sun {
-  --stripes: repeating-linear-gradient(to bottom, var(--ink) 0 .042em, transparent .042em .058em);
-  display: inline-block; position: relative; overflow: hidden;
-}
-.hz__dome { width: .76em; height: .38em; border-radius: .38em .38em 0 0; }
+/* rayures régulières du haut en bas : bande pleine, fine ligne couleur du fond */
+.hz__dome, .hz__sun { --stripes: repeating-linear-gradient(to bottom, var(--ink) 0 .063em, transparent .063em .077em); }
+.hz__dome { display: inline-block; position: relative; overflow: hidden; width: .715em; height: .418em; margin: 0 .035em; }
 .hz__dome::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  background: linear-gradient(var(--ink) 0 0) top / 100% 34% no-repeat, var(--stripes);
+  content: ""; position: absolute; top: 0; left: 0; width: .715em; height: .715em; border-radius: 50%;
+  background: var(--stripes);
   animation: rise 1.6s cubic-bezier(.2,.7,.2,1) .2s both; /* le demi-soleil se lève */
 }
-.hz__sun { width: .75em; height: .75em; border-radius: 50%; background: linear-gradient(var(--ink) 0 0) top / 100% 30% no-repeat, var(--stripes); }
+.hz__sun { display: inline-block; width: .68em; height: .68em; border-radius: 50%; background: var(--stripes); position: relative; top: .01em; margin: 0 .035em 0 -.01em; }
 @keyframes rise { from { transform: translateY(101%); } }
 
 .case-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: clamp(32px, 5vh, 56px); padding-top: 16px; border-top: 1px solid var(--line); }
