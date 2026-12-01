@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tom — Graphiste</title>
+  <meta name="description" content="Tom, graphiste indépendant : identités de marque, logos, vêtements, sites web.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Barre du haut -->
+  <header class="top">
+    <a href="#" class="top__logo">TOM<sup>®</sup></a>
+    <nav class="top__nav">
+      <a href="#travaux">Travaux</a>
+      <a href="#services">Services</a>
+      <a href="#etiquette">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="top__clock mono">Paris <span id="clock">--:--</span></span>
+  </header>
+
+  <main>
+    <!-- HERO : chaque lettre réagit à la souris (police variable) -->
+    <section class="hero">
+      <div class="hero__meta mono">
+        <span>Réf. 001 — Portfolio</span>
+        <span class="dot">Dispo pour projets 2027</span>
+      </div>
+      <h1 class="hero__name" id="heroName" aria-label="Tom">
+        <span>T</span><span>O</span><span>M</span>
+      </h1>
+      <div class="hero__bottom">
+        <p class="hero__lead">Graphiste qui dessine des <em>marques</em> de A à Z — du logo à l'étiquette cousue, du t-shirt au site web.</p>
+        <a href="#travaux" class="hero__cta mono">Voir le travail ↓</a>
+      </div>
+    </section>
+
+    <!-- Bandeau défilant -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Identité de marque ✦ Logo ✦ Vêtements ✦ Sites web ✦ Direction artistique ✦ Print ✦&nbsp;</span>
+        <span>Identité de marque ✦ Logo ✦ Vêtements ✦ Sites web ✦ Direction artistique ✦ Print ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- TRAVAUX : survol = aperçu qui suit la souris.
+         Pour ajouter une image : data-img="images/mon-projet.jpg" -->
+    <section class="work" id="travaux">
+      <div class="section-head">
+        <h2>Travaux <span class="thin">sélectionnés</span></h2>
+        <div class="filters mono" role="group" aria-label="Filtrer les projets">
+          <button class="is-on" data-filter="all">Tout</button>
+          <button data-filter="identite">Identité</button>
+          <button data-filter="vetement">Vêtements</button>
+          <button data-filter="web">Web</button>
+          <button data-filter="print">Print</button>
+        </div>
+      </div>
+
+      <ol class="projects">
+        <li class="project" data-cat="identite vetement" data-color="#FF4A1C" data-glyph="NØ">
+          <a href="#">
+            <span class="project__n mono">01</span>
+            <span class="project__title">Nord Ø Studio</span>
+            <span class="project__cat mono">Identité · Vêtements</span>
+            <span class="project__year mono">2026</span>
+          </a>
+        </li>
+        <li class="project" data-cat="web identite" data-color="#2D5BFF" data-glyph="Lu">
+          <a href="#">
+            <span class="project__n mono">02</span>
+            <span class="project__title">Lumen Café</span>
+            <span class="project__cat mono">Identité · Site web</span>
+            <span class="project__year mono">2026</span>
+          </a>
+        </li>
+        <li class="project" data-cat="vetement" data-color="#1C1C1C" data-glyph="★">
+          <a href="#">
+            <span class="project__n mono">03</span>
+            <span class="project__title">Capsule « Asphalte »</span>
+            <span class="project__cat mono">Vêtements</span>
+            <span class="project__year mono">2025</span>
+          </a>
+        </li>
+        <li class="project" data-cat="print identite" data-color="#C7F23E" data-glyph="Fx">
+          <a href="#">
+            <span class="project__n mono">04</span>
+            <span class="project__title">Festival Faux-Raccord</span>
+            <span class="project__cat mono">Affiches · Identité</span>
+            <span class="project__year mono">2025</span>
+          </a>
+        </li>
+        <li class="project" data-cat="web" data-color="#E9B8FF" data-glyph="&lt;/&gt;">
+          <a href="#">
+            <span class="project__n mono">05</span>
+            <span class="project__title">Atelier Moro</span>
+            <span class="project__cat mono">Site web</span>
+            <span class="project__year mono">2024</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="section-head"><h2>Ce que <span class="thin">je fais</span></h2></div>
+      <div class="services__grid">
+        <article>
+          <span class="mono">A</span>
+          <h3>Identité de marque</h3>
+          <p>Logo, typographie, couleurs, charte. Une marque qui se reconnaît en un coup d'œil.</p>
+        </article>
+        <article>
+          <span class="mono">B</span>
+          <h3>Vêtements</h3>
+          <p>Graphismes textiles, collections capsule, étiquettes, packaging et lookbooks.</p>
+        </article>
+        <article>
+          <span class="mono">C</span>
+          <h3>Sites web</h3>
+          <p>Sites vitrines et portfolios sur mesure, rapides, pensés comme une extension de la marque.</p>
+        </article>
+        <article>
+          <span class="mono">D</span>
+          <h3>Print &amp; DA</h3>
+          <p>Affiches, éditions, réseaux sociaux. Une direction artistique cohérente partout.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- À PROPOS façon étiquette de vêtement -->
+    <section class="about" id="etiquette">
+      <div class="about__text">
+        <h2>À <span class="thin">propos</span></h2>
+        <p>Je m'appelle Tom. Je construis des univers de marque complets : ce qu'on voit sur un écran, sur un mur, et ce qu'on porte. J'aime les projets où tout doit tenir ensemble — le logo, le site, le t-shirt, le sticker sur la boîte.</p>
+        <p>Basé en France, je travaille avec des marques indépendantes, des créateurs et des lieux.</p>
+      </div>
+
+      <div class="tag" id="tag">
+        <div class="tag__hole"></div>
+        <p class="tag__brand">TOM<sup>®</sup></p>
+        <p class="mono tag__ref">MADE IN FRANCE — TAILLE UNIQUE</p>
+        <dl class="mono">
+          <dt>Composition</dt><dd>60% typographie<br>25% couleur<br>15% café</dd>
+          <dt>Outils</dt><dd>Illustrator, Photoshop,<br>InDesign, Figma, code</dd>
+          <dt>Entretien</dt><dd>
+            <span class="care" aria-label="Laver à 30°">⌴30</span>
+            <span class="care" aria-label="Ne pas javelliser">△</span>
+            <span class="care" aria-label="Ne pas sécher">⊠</span>
+          </dd>
+        </dl>
+        <p class="tag__note">Ne pas laisser sans brief.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <p class="mono">Un projet ? Une marque à lancer ?</p>
+      <!-- Remplace l'adresse ci-dessous par la tienne -->
+      <a class="contact__big" href="mailto:contact@exemple.fr">
+        <span>Écrire</span><span class="contact__arrow">→</span>
+      </a>
+      <p class="contact__mail mono">contact@exemple.fr</p>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>© <span id="year"></span> Tom</span>
+    <nav>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">Behance</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <a href="#">Haut ↑</a>
+  </footer>
+
+  <!-- Aperçu flottant des projets -->
+  <div class="preview" id="preview" aria-hidden="true"><div class="preview__inner"></div></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
