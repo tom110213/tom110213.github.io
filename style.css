@@ -225,3 +225,97 @@ h2 { font-size: clamp(44px, 7vw, 110px); line-height: .9; letter-spacing: -.035e
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   PAGES PROJET (étude de cas)
+   ========================================================= */
+.case--horizon { --paper: #0a0a0a; --ink: #f2f1ee; --muted: #8d8b86; --line: #f2f1ee24; --accent: #f2f1ee; }
+
+.case-hero { padding: 72px var(--pad) clamp(40px, 6vw, 80px); }
+.case-hero__title {
+  font-size: min(18.5vw, 42svh); line-height: .8; letter-spacing: -.04em; font-weight: 800;
+  font-variation-settings: "wdth" 110; margin: clamp(40px, 8vh, 100px) 0 0;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  border-bottom: 2px solid var(--ink); padding-bottom: .04em;
+}
+/* le « O » : un soleil rayé qui se lève sur la ligne d'horizon */
+.sun { display: inline-block; width: .74em; height: .74em; overflow: hidden; position: relative; }
+.sun::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-linear-gradient(to bottom, var(--ink) 0 .055em, transparent .055em .1em);
+  animation: rise 1.6s cubic-bezier(.2,.7,.2,1) .2s both;
+}
+@keyframes rise { from { transform: translateY(105%); } }
+
+.case-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+.case-facts dt { color: var(--muted); margin-bottom: 6px; }
+.case-facts dd { text-transform: none; font-size: 13px; }
+
+.case-full { margin: 0; }
+.case-full img { display: block; width: 100%; height: auto; }
+
+.case-block { display: grid; grid-template-columns: 1fr 2fr; gap: 24px clamp(24px, 5vw, 80px); border-top: 1px solid var(--line); margin: 0 var(--pad); padding-left: 0; padding-right: 0; }
+.case-block__h { color: var(--muted); }
+.case-block__body p { font-size: clamp(17px, 1.4vw, 20px); max-width: 60ch; line-height: 1.55; }
+.case-block__body p + p { margin-top: 16px; }
+.case-lead { font-size: clamp(22px, 2.4vw, 34px) !important; line-height: 1.3 !important; letter-spacing: -.015em; }
+.hint { color: var(--muted); font-size: 12px !important; }
+.case-block > :nth-child(n+3) { grid-column: 1 / -1; margin-top: clamp(24px, 4vw, 56px); }
+
+/* évolution du logo */
+.logo-evo { display: flex; align-items: center; gap: clamp(16px, 3vw, 48px); }
+.logo-evo figure { margin: 0; flex: 1; position: relative; }
+.logo-evo__tests { background: #ecebe7; padding: clamp(20px, 4vw, 56px); display: grid; gap: 24px; aspect-ratio: 1; align-content: center; }
+.logo-evo__tests img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.logo-evo__final img { width: 100%; display: block; border: 1px solid var(--line); }
+.logo-evo figcaption { position: absolute; left: 12px; top: 10px; font-size: 11px; color: #6b6a66; }
+.logo-evo__final figcaption { color: var(--muted); }
+.logo-evo__arrow { font-size: clamp(32px, 5vw, 72px); font-weight: 300; }
+
+/* collection */
+.garments { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.garment {
+  position: relative; aspect-ratio: 4 / 5; border: 0; border-radius: 4px; cursor: pointer;
+  background: #e9e8e4; overflow: hidden; font: inherit;
+}
+.garment img { position: absolute; inset: 8% 6% 14%; width: 88%; height: 78%; object-fit: contain; transition: opacity .45s, transform .6s cubic-bezier(.2,.7,.2,1); }
+.garment img + img { opacity: 0; transform: scale(.96); }
+.garment span { position: absolute; left: 12px; bottom: 12px; color: #121212; font-size: 11px; }
+.garment[aria-pressed="true"] img:first-child { opacity: 0; transform: scale(.96); }
+.garment[aria-pressed="true"] img + img { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .garment:hover img:first-child { opacity: 0; transform: scale(.96); }
+  .garment:hover img + img { opacity: 1; transform: none; }
+}
+
+/* captures du site */
+.browser-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.browser { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.browser__bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.browser__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.browser img { display: block; width: 100%; height: auto; }
+
+/* résultat */
+.impact { text-align: center; border-top: 1px solid var(--line); margin: 0 var(--pad); padding-left: 0; padding-right: 0; }
+.impact > .mono { color: var(--muted); }
+.impact__num { font-size: clamp(96px, 21vw, 340px); font-weight: 900; line-height: .9; letter-spacing: -.05em; font-variation-settings: "wdth" 125; margin: 24px 0 16px; font-variant-numeric: tabular-nums; }
+.impact__txt { font-size: clamp(18px, 1.8vw, 24px); max-width: 34ch; margin: 0 auto; }
+.impact__photo { margin: clamp(40px, 6vw, 80px) auto 0; max-width: 960px; }
+.impact__photo img { width: 100%; height: auto; display: block; border-radius: 6px; filter: grayscale(1); transition: filter .8s; }
+.impact__photo:hover img { filter: none; }
+.impact__quote { max-width: 30ch; margin: clamp(40px, 6vw, 80px) auto 0; }
+
+.case-next { display: block; border-top: 1px solid var(--ink); margin: 0 var(--pad); padding: 32px 0 clamp(48px, 8vw, 100px); }
+.case-next .mono { color: var(--muted); }
+.case-next__big { display: block; margin-top: 12px; font-size: clamp(44px, 8vw, 130px); font-weight: 800; letter-spacing: -.04em; line-height: .9; font-variation-settings: "wdth" 100; transition: font-variation-settings .6s cubic-bezier(.2,.7,.2,1); }
+.case-next:hover .case-next__big { font-variation-settings: "wdth" 125; }
+.case-next:hover .contact__arrow { transform: translateX(.15em) rotate(-45deg); }
+
+@media (max-width: 860px) {
+  .case-facts { grid-template-columns: 1fr 1fr; }
+  .case-block { grid-template-columns: 1fr; }
+  .garments { grid-template-columns: 1fr 1fr; }
+  .browser-shots { grid-template-columns: 1fr; }
+  .logo-evo { flex-direction: column; align-items: stretch; }
+  .logo-evo__arrow { transform: rotate(90deg); align-self: center; }
+}
