@@ -232,22 +232,29 @@ h2 { font-size: clamp(44px, 7vw, 110px); line-height: .9; letter-spacing: -.035e
 .case--horizon { --paper: #0a0a0a; --ink: #f2f1ee; --muted: #8d8b86; --line: #f2f1ee24; --accent: #f2f1ee; }
 
 .case-hero { padding: 72px var(--pad) clamp(40px, 6vw, 80px); }
-.case-hero__title {
-  font-size: min(18.5vw, 42svh); line-height: .8; letter-spacing: -.04em; font-weight: 800;
-  font-variation-settings: "wdth" 110; margin: clamp(40px, 8vh, 100px) 0 0;
-  display: flex; align-items: flex-end; justify-content: space-between;
-  border-bottom: 2px solid var(--ink); padding-bottom: .04em;
+/* Titre = reprise du logo Horizon (League Spartan + soleils rayés) */
+.hz { --hz: min(18.5vw, 40svh); width: fit-content; margin: clamp(40px, 8vh, 100px) auto 0; font-family: "League Spartan", "Futura", sans-serif; font-weight: 700; }
+.hz__tag {
+  display: flex; justify-content: space-between; padding: 0 19.8% 0 19.4%;
+  font-size: calc(var(--hz) * .14); line-height: 1; margin-bottom: .3em; letter-spacing: .02em;
 }
-/* le « O » : un soleil rayé qui se lève sur la ligne d'horizon */
-.sun { display: inline-block; width: .74em; height: .74em; overflow: hidden; position: relative; }
-.sun::before {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: repeating-linear-gradient(to bottom, var(--ink) 0 .055em, transparent .055em .1em);
-  animation: rise 1.6s cubic-bezier(.2,.7,.2,1) .2s both;
+.hz__tag i { display: inline-block; width: .74em; height: .74em; border-radius: 50%; background: currentColor; vertical-align: -.02em; }
+.hz__word { display: flex; gap: .045em; align-items: baseline; font-size: var(--hz); line-height: .8; }
+/* rayures : haut plein, puis fines lignes de la couleur du fond */
+.hz__dome, .hz__sun {
+  --stripes: repeating-linear-gradient(to bottom, var(--ink) 0 .042em, transparent .042em .058em);
+  display: inline-block; position: relative; overflow: hidden;
 }
-@keyframes rise { from { transform: translateY(105%); } }
+.hz__dome { width: .76em; height: .38em; border-radius: .38em .38em 0 0; }
+.hz__dome::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(var(--ink) 0 0) top / 100% 34% no-repeat, var(--stripes);
+  animation: rise 1.6s cubic-bezier(.2,.7,.2,1) .2s both; /* le demi-soleil se lève */
+}
+.hz__sun { width: .75em; height: .75em; border-radius: 50%; background: linear-gradient(var(--ink) 0 0) top / 100% 30% no-repeat, var(--stripes); }
+@keyframes rise { from { transform: translateY(101%); } }
 
-.case-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+.case-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: clamp(32px, 5vh, 56px); padding-top: 16px; border-top: 1px solid var(--line); }
 .case-facts dt { color: var(--muted); margin-bottom: 6px; }
 .case-facts dd { text-transform: none; font-size: 13px; }
 
