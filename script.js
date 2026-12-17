@@ -14,6 +14,20 @@ letters.forEach(l => setAxes(l, 62, 100));                 // état de départ (
 requestAnimationFrame(() => setTimeout(() => letters.forEach((l, i) =>
   setTimeout(() => setAxes(l, 100, 800), i * 120)), 150)); // intro
 
+// Au doigt : les lettres se resserrent quand on fait défiler la page
+if (!fine && !still) {
+  const hero = document.querySelector(".hero");
+  let ticking = false;
+  addEventListener("scroll", () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const t = Math.min(scrollY / hero.offsetHeight, 1);
+      letters.forEach((l, i) => setAxes(l, 100 - t * (30 + i * 4), 800 - t * 500));
+      ticking = false;
+    });
+  }, { passive: true });
+}
+
 if (fine && !still) {
   const hero = document.querySelector(".hero");
   hero.addEventListener("pointermove", e => {
@@ -40,7 +54,15 @@ document.querySelectorAll(".filters button").forEach(btn => btn.addEventListener
 const preview = document.getElementById("preview");
 const inner = preview.firstElementChild;
 const light = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; };
-projects.forEach(p => p.style.setProperty("--c", p.dataset.color));
+// vignette par projet (affichée sur mobile, où il n'y a pas de survol)
+projects.forEach(p => {
+  const { color, glyph, img } = p.dataset;
+  const t = document.createElement("span");
+  t.className = "project__thumb"; t.setAttribute("aria-hidden", "true");
+  if (img) t.style.backgroundImage = `url(${img})`;
+  else { t.style.background = color; t.style.color = light(color) ? "#121212" : "#EEECE5"; t.textContent = glyph; }
+  p.querySelector("a").append(t);
+});
 
 if (fine) {
   let x = innerWidth / 2, y = innerHeight / 2, px = x, py = y;
@@ -74,6 +96,18 @@ if (fine && !still) {
   tag.parentElement.addEventListener("pointerleave", () => tag.style.transform = "");
 }
 
+// Menu : la section à l'écran est surlignée
+const navLinks = [...document.querySelectorAll(".top__nav a")];
+const navIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("is-here", a.hash === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+navLinks.forEach(a => { const sec = document.querySelector(a.hash); if (sec) navIO.observe(sec); });
+
 // Apparition au scroll
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("is-in"), io.unobserve(e.target))), { threshold: 0.15 });
 document.querySelectorAll(".section-head, .project, .services__grid article, .about__text, .contact").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+
+// Barre du haut : givrée dès qu'on a quitté le haut de page
+const top_ = document.querySelector(".top");
+const solid = () => top_.classList.toggle("is-solid", scrollY > 40);
+solid(); addEventListener("scroll", solid, { passive: true });

@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
   <title>Horizon — Tom</title>
   <meta name="description" content="HORIZON : marque de vêtements solidaire créée de A à Z : identité, collection, site web. 1 000 € reversés à l'association Roseau de Reims.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +49,7 @@
       <h2 class="case-block__h mono">01 / L'histoire</h2>
       <div class="case-block__body">
         <p class="case-lead">Plus jeune, j'ai été atteint d'une leucémie. Pendant cette période, l'association <strong>Roseau</strong> de Reims nous a accompagnés, ma famille et moi. Horizon est né de l'envie de rendre ce que j'avais reçu.</p>
-        <p>Une marque de vêtements minimaliste et engagée, dont tous les bénéfices vont à l'association, qui aide les enfants atteints de cancer et leurs familles. Le nom dit l'avenir, l'espoir, et le fait de continuer d'avancer. Le slogan, <em>« Keep your eyes on Horizon »</em>, résume tout : garder les yeux tournés vers l'avant.</p>
+        <p>Une marque de vêtements minimaliste et engagée, dont tous les bénéfices vont à l'association, qui aide les enfants atteints de cancer et leurs familles. Le nom dit l'avenir, l'espoir, et le fait de continuer d'avancer. Le slogan, <em>«&nbsp;Keep your eyes on Horizon&nbsp;»</em>, résume tout&nbsp;: garder les yeux tournés vers l'avant.</p>
       </div>
     </section>
 
@@ -56,7 +57,7 @@
     <section class="case-block">
       <h2 class="case-block__h mono">02 / Identité visuelle</h2>
       <div class="case-block__body">
-        <p>Noir et blanc uniquement, pour une image sobre et intemporelle. Le logo a été redessiné de nombreuses fois : typographie, formes, lignes. Le « O » devient un soleil rayé posé sur l'horizon, ou qui s'y lève.</p>
+        <p>Noir et blanc uniquement, pour une image sobre et intemporelle. Le logo a été redessiné de nombreuses fois&nbsp;: typographie, formes, lignes. Le «&nbsp;O&nbsp;» devient un soleil rayé posé sur l'horizon, ou qui s'y lève.</p>
       </div>
       <div class="logo-evo">
         <figure class="logo-evo__tests">
@@ -76,7 +77,7 @@
     <section class="case-block">
       <h2 class="case-block__h mono">03 / La collection</h2>
       <div class="case-block__body">
-        <p>Cinq pièces. Chaque graphisme parle d'horizon, de chemin, d'espoir ou de souvenir : silhouettes, lignes horizontales, coordonnées GPS, cœur dessiné à la main.</p>
+        <p>Cinq pièces. Chaque graphisme parle d'horizon, de chemin, d'espoir ou de souvenir&nbsp;: silhouettes, lignes horizontales, coordonnées GPS, cœur dessiné à la main.</p>
         <p class="mono hint">Survoler ou toucher une pièce pour voir le dos</p>
       </div>
       <div class="garments">
@@ -112,7 +113,7 @@
     <section class="case-block">
       <h2 class="case-block__h mono">04 / Le site</h2>
       <div class="case-block__body">
-        <p>project-horizon.fr : présenter la marque, la collection et la cause. D'abord développé à la main en HTML, CSS, JavaScript et Python (Flask), puis passé sur Shopify pour gérer la boutique et les précommandes. Même esprit que la marque : minimal et épuré.</p>
+        <p>project-horizon.fr&nbsp;: présenter la marque, la collection et la cause. D'abord développé à la main en HTML, CSS, JavaScript et Python (Flask), puis passé sur Shopify pour gérer la boutique et les précommandes. Même esprit que la marque&nbsp;: minimal et épuré.</p>
       </div>
       <div class="browser-shots">
         <figure class="browser"><span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="../images/horizon/site-2.jpg" alt="Site Horizon : sélection de la collection" loading="lazy"></figure>
@@ -128,7 +129,7 @@
       <figure class="impact__photo">
         <img src="../images/horizon/cheque.jpg" alt="Remise du chèque de 1 000 euros à l'association Roseau" loading="lazy" width="2048" height="1364">
       </figure>
-      <p class="case-lead impact__quote">« Une épreuve peut devenir une force, et un projet lancé à 17 ans peut avoir un impact concret. »</p>
+      <p class="case-lead impact__quote">«&nbsp;Une épreuve peut devenir une force, et un projet lancé à 17 ans peut avoir un impact concret.&nbsp;»</p>
     </section>
 
     <a class="case-next" href="../index.html#travaux">
@@ -148,6 +149,11 @@
     const t = () => c.textContent = new Date().toLocaleTimeString("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
     t(); setInterval(t, 10000);
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // barre du haut givrée dès qu'on défile
+    const bar = document.querySelector(".top");
+    const solid = () => bar.classList.toggle("is-solid", scrollY > 40);
+    solid(); addEventListener("scroll", solid, { passive: true });
 
     // vêtements : clic / toucher = retourner
     document.querySelectorAll(".garment").forEach(g => g.addEventListener("click", () =>
